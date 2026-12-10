@@ -1,17 +1,13 @@
 {
-  "name": "iPhone Doctor Pro",
+  "name": "iPhone Doctor Pro Full Diagnostic",
   "short_name": "iPhone Doctor",
+  "description": "Chẩn đoán iPhone cục bộ với 12 mô-đun kiểm tra",
+  "lang": "vi",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0c111b",
   "theme_color": "#101522",
-  "lang": "vi",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "orientation": "portrait",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
