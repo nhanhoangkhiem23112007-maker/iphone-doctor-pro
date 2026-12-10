@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="Công cụ kiểm tra và đánh giá iPhone">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>iPhone Doctor Pro</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">✚</div><div><b>iPhone Doctor</b><small>PRO · DEVICE CHECKUP</small></div></div>
+    <button id="themeBtn" class="icon-btn" aria-label="Đổi giao diện">☼</button>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">BẢNG ĐIỀU KHIỂN THIẾT BỊ</div>
+    <h1>Chẩn đoán iPhone<br><span>của bạn.</span></h1>
+    <p>Kiểm tra có hướng dẫn, đo hiệu năng trình duyệt và tạo báo cáo tình trạng thiết bị.</p>
+    <div class="device-pill"><span class="pulse"></span><span id="deviceName">iPhone · Đang nhận diện</span><span class="tag">PWA</span></div>
+  </section>
+
+  <main>
+    <section class="score-card">
+      <div><div class="eyebrow">TỔNG QUAN CHẨN ĐOÁN</div><h2 id="overallStatus">Chưa đủ dữ liệu</h2><p id="overallHint">Hoàn thành các mục bên dưới để tạo đánh giá.</p></div>
+      <div class="score-ring" id="scoreRing"><strong id="scoreValue">—</strong><small>điểm</small></div>
+    </section>
+
+    <section class="section-head"><div><div class="eyebrow">KIỂM TRA THIẾT BỊ</div><h2>Danh mục chẩn đoán</h2></div><span class="counter" id="doneCount">0/6</span></section>
+    <div class="grid">
+      <article class="panel">
+        <div class="panel-icon amber">▰</div><div class="panel-title"><h3>Pin & sạc</h3><span class="status" id="batteryStatus">Chưa kiểm tra</span></div>
+        <p>Đánh giá dung lượng tối đa, triệu chứng và thói quen sạc.</p>
+        <label>Dung lượng pin tối đa (%)</label>
+        <div class="inline-input"><input id="batteryHealth" type="number" min="1" max="100" placeholder="Ví dụ 82"><span>%</span></div>
+        <label>Thông báo hiệu năng đỉnh</label>
+        <select id="peak"><option value="normal">Hiệu năng đỉnh bình thường</option><option value="managed">Đã áp dụng quản lý hiệu năng</option><option value="service">Đề xuất bảo trì pin</option><option value="unknown">Chưa rõ</option></select>
+        <label>Triệu chứng</label>
+        <div class="checks">
+          <label><input type="checkbox" id="drain"> Tụt pin nhanh</label>
+          <label><input type="checkbox" id="heatCharge"> Nóng khi sạc</label>
+          <label><input type="checkbox" id="heatUse"> Nóng khi sử dụng</label>
+          <label><input type="checkbox" id="shutdown"> Tắt nguồn bất ngờ</label>
+        </div>
+        <button class="primary full" id="batterySave">Đánh giá pin</button>
+        <div class="result" id="batteryResult">Chưa có kết quả.</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-icon red">♨</div><div class="panel-title"><h3>Nhiệt độ</h3><span class="status">Đánh giá thủ công</span></div>
+        <p>iOS không cho PWA đọc trực tiếp nhiệt độ pin hoặc CPU.</p>
+        <label>Máy nóng nhất khi nào?</label>
+        <select id="heatWhen"><option value="charging">Đang sạc</option><option value="gaming">Chơi game</option><option value="idle">Không sử dụng</option><option value="camera">Quay video / camera</option><option value="normal">Tác vụ nhẹ</option><option value="none">Không thấy nóng</option></select>
+        <label>Mức độ nóng</label>
+        <select id="heatLevel"><option value="mild">Ấm nhẹ, cầm thoải mái</option><option value="moderate">Nóng rõ ở mặt lưng</option><option value="severe">Rất nóng, khó cầm</option><option value="warning">Có cảnh báo nhiệt độ</option></select>
+        <button class="primary full" id="heatSave">Đánh giá nhiệt</button>
+        <div class="result" id="heatResult">Chưa có kết quả.</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-icon blue">◈</div><div class="panel-title"><h3>Hiệu năng</h3><span class="status" id="benchStatus">Chưa đo</span></div>
+        <p>Chạy phép thử JavaScript ngắn. Đây không phải benchmark CPU/GPU chuẩn của Apple.</p>
+        <div class="metric"><span>Điểm phép thử</span><b id="benchScore">—</b></div>
+        <div class="progress"><i id="benchBar"></i></div>
+        <button class="primary full" id="runBench">Chạy benchmark</button>
+        <div class="result" id="benchResult">Giữ Safari ở màn hình này trong khi đo.</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-icon purple">▤</div><div class="panel-title"><h3>Bộ nhớ</h3><span class="status" id="storageStatus">Chưa đo</span></div>
+        <p>Ước lượng dung lượng lưu trữ của vùng dữ liệu trình duyệt, không phải toàn bộ iPhone.</p>
+        <div class="metric"><span>Dung lượng khả dụng cho web</span><b id="storageValue">—</b></div>
+        <button class="primary full" id="checkStorage">Kiểm tra bộ nhớ web</button>
+        <div class="result" id="storageResult">Nhấn kiểm tra để xem dữ liệu trình duyệt.</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-icon green">⌁</div><div class="panel-title"><h3>Kết nối</h3><span class="status" id="networkStatus">Chưa kiểm tra</span></div>
+        <p>Kiểm tra trạng thái online và các thông tin mạng được trình duyệt cung cấp.</p>
+        <div class="metric"><span>Trạng thái</span><b id="onlineValue">—</b></div>
+        <div class="metric"><span>Loại kết nối</span><b id="connectionValue">Không khả dụng</b></div>
+        <button class="primary full" id="checkNetwork">Kiểm tra kết nối</button>
+        <div class="result" id="networkResult">Một số phiên bản Safari không cung cấp loại kết nối.</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-icon pink">▣</div><div class="panel-title"><h3>Màn hình & cảm ứng</h3><span class="status">Kiểm tra tương tác</span></div>
+        <p>Chạm vào các ô để kiểm tra vùng cảm ứng. Kiểm tra hiển thị bằng mắt thường.</p>
+        <div class="touch-grid" id="touchGrid"></div>
+        <div class="metric"><span>Vùng đã chạm</span><b id="touchCount">0/9</b></div>
+        <button class="secondary full" id="resetTouch">Đặt lại bài kiểm tra</button>
+        <div class="result" id="touchResult">Chạm lần lượt cả 9 ô.</div>
+      </article>
+    </div>
+
+    <section class="panel report-panel">
+      <div class="eyebrow">KẾT QUẢ CUỐI CÙNG</div><h2>Báo cáo thiết bị</h2>
+      <p>Báo cáo tổng hợp từ dữ liệu bạn nhập và các phép đo trình duyệt thực hiện được.</p>
+      <div id="reportText" class="report-text">Chưa có báo cáo. Hãy hoàn thành các bài kiểm tra trước.</div>
+      <div class="actions"><button class="primary" id="makeReport">Tạo báo cáo</button><button class="secondary" id="exportReport">Xuất báo cáo .txt</button></div>
+    </section>
+    <p class="disclaimer">Lưu ý: Đây là công cụ hỗ trợ sàng lọc, không thay thế Apple Diagnostics hoặc kiểm tra tại trung tâm dịch vụ. Không thể đọc trực tiếp nhiệt độ pin, chu kỳ sạc hay Battery Health bằng PWA.</p>
+  </main>
+  <footer>iPhone Doctor Pro <span>·</span> Bản khởi đầu 1.0</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
